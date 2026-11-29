@@ -59,6 +59,22 @@ in {
       default = 3030;
       description = "Port the web interface listens on.";
     };
+    host = lib.mkOption {
+      type = lib.types.str;
+      default = "0.0.0.0";
+      description = "Address the web interface listens on, passed as `HOSTNAME`.";
+    };
+    openFirewall = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Open the web interface port in the firewall.";
+    };
+    publicUrl = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "https://readmeabook.example.com";
+      description = "Externally reachable URL, passed as `PUBLIC_URL` (used for OAuth callbacks and links).";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -69,6 +85,8 @@ in {
       };
     };
     users.groups = lib.mkIf (cfg.group == "readmeabook") {readmeabook = {};};
+
+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [cfg.port];
 
     services.postgresql = {
       enable = true;
@@ -101,9 +119,11 @@ in {
         # ioredis and bull both merge query params into their options
         REDIS_URL = "redis://localhost?path=${redisCfg.unixSocket}";
         PORT = toString cfg.port;
-        HOSTNAME = "0.0.0.0";
+        HOSTNAME = cfg.host;
         TEMP_DIR = "/tmp/readmeabook";
         PRISMA_SCHEMA_ENGINE_BINARY = "${pkgs.prisma-engines_6}/bin/schema-engine";
+      } // lib.optionalAttrs (cfg.publicUrl != null) {
+        PUBLIC_URL = cfg.publicUrl;
       };
 
       serviceConfig = {
