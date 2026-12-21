@@ -9,17 +9,17 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "readmeabook";
-  version = "1.3.0";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "kikootwo";
     repo = "ReadMeABook";
-    rev = "b095c05a947979ffac7e56a0d005d645da9cf7c5";
-    hash = "sha256-TRxkKF9nSSlM2yOO+i+ZIje6DzzGZI36EVSj7wjNnBw=";
+    rev = "82e895dfd1b1760ccfeecd048446e58bedb80a56";
+    hash = "sha256-JPiVWFT/J9Z2uSZk/vqSwun0zVjFkKR2nGK5z9GMbww=";
   };
 
   nodejs = nodejs_24;
-  npmDepsHash = "sha256-88LlkogStANcyHoAaFQX//EqbNM3EXJiwh0C2/E3tLs=";
+  npmDepsHash = "sha256-UHUuHaDo+Uiwemh02IlY7z1TDOQ7qnxvo6ewVg3UG3c=";
 
   nativeBuildInputs = [makeWrapper];
 
